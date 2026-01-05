@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña chulosa 🌸</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="envelope-wrapper">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="letter">
+                    <div class="letter-content">
+                        <p><strong>Amor mío,</strong></p>
+                        <p>Tu belleza no se parece a nada que exista en este mundo, porque no es solo algo que se mira: es algo que se siente. Tu hermosura vive en cada gesto, en cada mirada, en cada latido que despiertas en mí.</p>
+                        <p>Eres igual de hermosa que los lirios… aunque no, amor, corrígeme el universo: tú eres más hermosa que los lirios. Por eso ellos se abren cada mañana, intentando imitar tu belleza, queriendo alcanzarte, soñando con parecerse a ti. Pero por más que florezcan, por más blancos o perfectos que se muestren, jamás lograrán llegar a tu hermosura. Los lirios nacieron bellos, sí… pero tú naciste inolvidable.</p>
+                        <p>Tus ojitos, amor, son como dos lunas que me alumbran incluso en mis noches más oscuras. En ellos vive la ternura, el misterio y ese brillo que me hace quedarme ahí, perdido, feliz, sabiendo que no necesito mirar nada más. Tus cejitas parecen dibujadas con cuidado por el universo, como si supiera que tenía que hacerte perfecta.</p>
+                        <p>Tu naricita es tan tuya, tan delicada, tan hermosa, que cada vez que la miro sonrío sin darme cuenta.</p>
+                        <p>Tus cachetitos… ay, tus cachetitos. Esos los amo con el alma. Son mi lugar seguro, mi debilidad, mi paz. Podría pasar la vida entera besándolos y aún así no cansarme jamás. Tu carita entera es mi poema favorito, el que nunca me aprendo de memoria porque siempre descubro algo nuevo que amar.</p>
+                        <p>Tus manitas, tan suaves, tan lindas, con esos deditos que encajan perfecto en los míos, como si desde siempre hubieran sido hechos para encontrarse conmigo. Tus piecitos, que cargan tu mundo y caminan con esa ternura que solo tú tienes.</p>
+                        <p>Tu cabello… cómo me encanta. Cada hebra parece guardar un pedacito de tu esencia, de tu dulzura, de tu magia.</p>
+                        <p>Y tu cuerpo, amor… tu cuerpo no es solo bello, es arte. Cada curva tuya es un verso que adoro leer despacio, con respeto, con amor, con deseo del bueno, del que nace del corazón. Todo en ti me encanta. Todo en ti me enamora. No hay un solo rincón de ti que yo no admire.</p>
+                        <p>Y escúchame bien, mi niña chulosa: el día que no te sientas bonita, ven conmigo. Acércate a mí. Mírate a través de mis ojos. Yo te voy a recordar quién eres. Yo te voy a decir, una y otra vez, lo hermosísima, hermosota, chulísima que eres. Porque digan lo que digan, pase lo que pase, para mí siempre serás la mujer más hermosa del mundo.</p>
+                        <p>Yo soy tu novio, y esa es mi promesa: amarte, cuidarte, admirarte y estar para ti. Siempre. No quiero ver llorar esos ojitos que tanto adoro, ni que dudes de esa belleza que me tiene completamente loco de amor. Si alguna vez necesitas apoyo, brazos, palabras o silencio, aquí voy a estar yo… para ti, solo para ti.</p>
+                        <p>Te amo. Mucho, mucho, mucho. Te amo con una admiración que no se gasta, con un amor que no se cansa y con un corazón que eligió quedarse contigo.</p>
+                        <p>Porque tú no solo eres hermosa… tú eres mi hermosura favorita en todo el universo. 🌸💗</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="reset">
+            <button id="open">ABRIR CARTA</button>
+            <button id="close">CERRAR CARTA</button>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.querySelector('.envelope-wrapper');
+        const btnOpen = document.querySelector('#open');
+        const btnClose = document.querySelector('#close');
+
+        btnOpen.addEventListener('click', () => {
+            envelope.classList.add('flap');
+            setTimeout(() => {
+                envelope.classList.add('open');
+            }, 500);
+        });
+
+        btnClose.addEventListener('click', () => {
+            envelope.classList.remove('open');
+            setTimeout(() => {
+                envelope.classList.remove('flap');
+            }, 500);
+        });
+    </script>
+</body>
+</html>

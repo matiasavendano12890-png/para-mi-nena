@@ -1,0 +1,131 @@
+:root {
+    --bg: #fce4ec;
+    --env-tab: #f8bbd0;
+    --env-body: #f06292;
+    --heart: #d81b60;
+    --text-color: #4a4a4a;
+}
+
+body {
+    background-color: var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+}
+
+.envelope-wrapper {
+    position: relative;
+    margin-top: 50px;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: var(--env-tab);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Cuerpo del sobre (parte delantera) */
+.envelope::before {
+    content: "";
+    position: absolute;
+    z-index: 10; /* Por encima de la carta cuando está guardada */
+    border-top: 110px solid transparent;
+    border-left: 150px solid var(--env-body);
+    border-right: 150px solid var(--env-body);
+    border-bottom: 100px solid var(--env-body);
+    bottom: 0;
+    border-radius: 0 0 10px 10px;
+    pointer-events: none;
+}
+
+/* Tapa del sobre */
+.flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid var(--env-tab);
+    transform-origin: top;
+    z-index: 11;
+    transition: transform 0.5s ease;
+}
+
+.envelope-wrapper.flap .flap {
+    transform: rotateX(180deg);
+    z-index: 1; /* Al abrirse, pasa atrás */
+}
+
+/* La Carta */
+.letter {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 280px;
+    height: 180px;
+    background-color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: all 0.8s ease-in-out;
+    z-index: 5; /* Inicia detrás del frente del sobre */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 5px;
+}
+
+/* Animación de salida: sube y se pone al frente */
+.envelope-wrapper.open .letter {
+    transform: translateY(-220px) scale(1.1); /* Sube más y crece un poco */
+    z-index: 20; /* Se pone por encima de TODO */
+    height: 400px; /* Se alarga para mostrar más texto */
+    width: 320px;
+    left: -10px; /* Ajuste para centrar por el nuevo ancho */
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.letter-content {
+    height: 100%;
+    overflow-y: auto; /* Scroll habilitado */
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-color);
+    padding-right: 10px;
+}
+
+/* Scrollbar personalizado */
+.letter-content::-webkit-scrollbar {
+    width: 5px;
+}
+.letter-content::-webkit-scrollbar-thumb {
+    background: var(--env-body);
+    border-radius: 10px;
+}
+
+.reset {
+    margin-top: 50px;
+    z-index: 30;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    background-color: var(--heart);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
